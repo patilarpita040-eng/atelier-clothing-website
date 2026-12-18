@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER — Modern Objects for Considered Living</title>
+  <meta name="description" content="Curated minimalist audio, lighting, workspace objects, and stoneware crafted for everyday calm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcement-bar">
+    <p>
+      Complimentary express shipping on orders over $150 &nbsp;·&nbsp; Use code
+      <strong>WELCOME10</strong> for 10% off your first order
+    </p>
+    <button type="button" class="announcement-close" id="close-announcement" aria-label="Dismiss announcement">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="open-mobile-menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <a href="#top" class="brand-logo" aria-label="ATELIER Home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">ATELIER</span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#catalog" class="nav-link">Shop All</a>
+        <a href="#story" class="nav-link">Our Craft</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="header-search-btn" aria-label="Search products">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn" id="header-wishlist-btn" aria-label="Open wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="count-badge" id="wishlist-count" hidden>0</span>
+        </button>
+
+        <!-- Auth / User Menu -->
+        <div class="account-menu-wrap" id="account-menu-wrap">
+          <button type="button" class="auth-trigger-btn" id="auth-trigger-btn" aria-label="Sign in or manage account">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span class="auth-trigger-label" id="auth-trigger-label">Sign In</span>
+          </button>
+
+          <div class="account-dropdown" id="account-dropdown" hidden>
+            <div class="account-dropdown-header">
+              <strong id="dropdown-user-name">Guest</strong>
+              <span id="dropdown-user-email">guest@atelier.design</span>
+            </div>
+            <button type="button" class="dropdown-item" data-account-tab="profile">My Profile</button>
+            <button type="button" class="dropdown-item" data-account-tab="wishlist">Saved Wishlist</button>
+            <button type="button" class="dropdown-item" data-account-tab="orders">Order History</button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item danger" id="logout-btn">Log Out</button>
+          </div>
+        </div>
+
+        <button type="button" class="cart-trigger-btn" id="open-cart-btn" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-label">Bag</span>
+          <span class="cart-count-pill" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="header-search-panel" id="header-search-panel" hidden>
+      <div class="container header-search-inner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="search" id="header-search-input" placeholder="Search speakers, lamps, keyboards, stoneware..." aria-label="Search catalog" />
+        <button type="button" class="btn-text" id="close-header-search">Close</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobile-nav-backdrop" hidden></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <a href="#top" class="brand-logo" onclick="closeMobileMenu()">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">ATELIER</span>
+      </a>
+      <button type="button" class="icon-btn" id="close-mobile-menu" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-body">
+      <nav class="mobile-nav-links">
+        <a href="#top" class="mobile-nav-link">Home</a>
+        <a href="#collections" class="mobile-nav-link">Collections</a>
+        <a href="#catalog" class="mobile-nav-link">Shop All Products</a>
+        <a href="#story" class="mobile-nav-link">Our Craft</a>
+      </nav>
+
+      <div class="mobile-nav-section">
+        <p class="mobile-nav-label">Shop by Category</p>
+        <div class="mobile-cat-grid">
+          <button type="button" class="mobile-cat-chip" data-filter-category="Audio">Audio</button>
+          <button type="button" class="mobile-cat-chip" data-filter-category="Lighting">Lighting</button>
+          <button type="button" class="mobile-cat-chip" data-filter-category="Workspace">Workspace</button>
+          <button type="button" class="mobile-cat-chip" data-filter-category="Home & Living">Home &amp; Living</button>
+        </div>
+      </div>
+
+      <div class="mobile-nav-footer">
+        <button type="button" class="btn btn-primary btn-full" id="mobile-auth-btn">Sign In / Create Account</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Autumn / Winter Studio Edition</span>
+          <h1 class="hero-title">
+            Quiet objects for <em>considered</em> everyday spaces.
+          </h1>
+          <p class="hero-subtitle">
+            Architectural audio, tactile lighting, and stoneware essentials engineered in small batches from anodized aluminum, solid walnut, and raw clay.
+          </p>
+          <div class="hero-ctas">
+            <a href="#catalog" class="btn btn-primary btn-lg">
+              Shop Collection
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#collections" class="btn btn-outline btn-lg">Explore Categories</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>4.9 / 5</strong>
+              <span>Verified reviews</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>2-Year</strong>
+              <span>Studio warranty</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>48h</strong>
+              <span>Global dispatch</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img src="assets/images/prod-lamp.jpg" alt="Sculptural terracotta and brushed brass cordless table lamp in warm studio lighting" />
+            <button type="button" class="hero-floating-card" data-quickview="1" aria-label="Quick view Solis Acoustic Speaker">
+              <img src="assets/images/prod-speaker.jpg" alt="Solis One Speaker" />
+              <div class="floating-card-info">
+                <span class="floating-tag">Featured Object</span>
+                <strong>Solis One Speaker</strong>
+                <span class="floating-price">$280.00</span>
+              </div>
+              <span class="floating-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Value Strip -->
+    <section class="trust-strip" aria-label="Store guarantees">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="1" y="3" width="15" height="13" />
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+            <circle cx="5.5" cy="18.5" r="2.5" />
+            <circle cx="18.5" cy="18.5" r="2.5" />
+          </svg>
+          <div>
+            <strong>Free Express Shipping</strong>
+            <span>On all orders above $150</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          <div>
+            <strong>30-Day Home Trial</strong>
+            <span>Hassle-free returns &amp; exchanges</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <div>
+            <strong>2-Year Warranty</strong>
+            <span>Craftsmanship guaranteed</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <div>
+            <strong>Encrypted Checkout</strong>
+            <span>Safe, private payments</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Collections -->
+    <section class="section collections-section" id="collections">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Curated Departments</span>
+            <h2 class="section-title">Shop by Collection</h2>
+          </div>
+          <a href="#catalog" class="section-link" id="view-all-collections">View all objects →</a>
+        </div>
+
+        <div class="collections-grid">
+          <button type="button" class="collection-card" data-filter-category="Audio">
+            <div class="collection-img-wrap">
+              <img src="assets/images/prod-headphones.jpg" alt="Audio collection" loading="lazy" />
+            </div>
+            <div class="collection-meta">
+              <h3>Audio</h3>
+              <span>3 Objects</span>
+            </div>
+          </button>
+
+          <button type="button" class="collection-card" data-filter-category="Lighting">
+            <div class="collection-img-wrap">
+              <img src="assets/images/prod-lamp.jpg" alt="Lighting collection" loading="lazy" />
+            </div>
+            <div class="collection-meta">
+              <h3>Lighting</h3>
+              <span>2 Objects</span>
+            </div>
+          </button>
+
+          <button type="button" class="collection-card" data-filter-category="Workspace">
+            <div class="collection-img-wrap">
+              <img src="assets/images/prod-keyboard.jpg" alt="Workspace collection" loading="lazy" />
+            </div>
+            <div class="collection-meta">
+              <h3>Workspace</h3>
+              <span>3 Objects</span>
+            </div>
+          </button>
+
+          <button type="button" class="collection-card" data-filter-category="Home & Living">
+            <div class="collection-img-wrap">
+              <img src="assets/images/prod-kettle.jpg" alt="Home and Living collection" loading="lazy" />
+            </div>
+            <div class="collection-meta">
+              <h3>Home &amp; Living</h3>
+              <span>2 Objects</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Listing (Interactive Catalog) -->
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-top">
+          <div>
+            <span class="eyebrow">Complete Archive</span>
+            <h2 class="section-title">Product Listing</h2>
+          </div>
+          <p class="catalog-result-count" id="catalog-result-count">Showing 10 objects</p>
+        </div>
+
+        <!-- Filter & Sort Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="category-pills" role="tablist" aria-label="Filter products by category" id="category-pills">
+            <button type="button" class="filter-pill active" data-category="All" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-category="Audio" role="tab" aria-selected="false">Audio</button>
+            <button type="button" class="filter-pill" data-category="Lighting" role="tab" aria-selected="false">Lighting</button>
+            <button type="button" class="filter-pill" data-category="Workspace" role="tab" aria-selected="false">Workspace</button>
+            <button type="button" class="filter-pill" data-category="Home & Living" role="tab" aria-selected="false">Home &amp; Living</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-field-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="catalog-search" placeholder="Filter by keyword..." aria-label="Filter products by keyword" />
+            </div>
+
+            <div class="price-filter-wrap">
+              <label for="price-range" class="price-label">Max: <strong id="price-range-value">$400</strong></label>
+              <input type="range" id="price-range" min="40" max="400" step="10" value="400" aria-label="Maximum price filter" />
+            </div>
+
+            <label class="stock-toggle">
+              <input type="checkbox" id="in-stock-only" />
+              <span>In stock</span>
+            </label>
+
+            <select id="sort-select" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Top Rated</option>
+              <option value="newest">Newest Arrivals</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Filter Summary -->
+        <div class="active-filters" id="active-filters" hidden>
+          <span class="active-filters-label">Active filters:</span>
+          <div class="active-filter-chips" id="active-filter-chips"></div>
+          <button type="button" class="btn-text" id="reset-filters-btn">Clear all</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid"></div>
+
+        <!-- Empty State -->
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <div class="empty-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+          <h3>No matching objects found</h3>
+          <p>Try adjusting your search keywords, category, or price threshold.</p>
+          <button type="button" class="btn btn-outline" id="empty-reset-btn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Craftsmanship Split -->
+    <section class="section story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-media">
+          <img src="assets/images/prod-clock.svg" alt="Minimalist industrial analog desk clock" loading="lazy" />
+          <div class="story-caption-badge">
+            <span>Design Principle 04</span>
+            <strong>Zero visual noise. Tactile longevity.</strong>
+          </div>
+        </div>
+        <div class="story-content">
+          <span class="eyebrow">Material Philosophy</span>
+          <h2 class="section-title">Designed to outlast trends and deepen with use.</h2>
+          <p>
+            Every ATELIER object begins with honest materials—bead-blasted 6061 aluminum, kiln-fired stoneware, oiled American walnut, and matte mineral finishes. We partner directly with independent industrial studios to eliminate disposable plastics and unnecessary ornamentation.
+          </p>
+          <ul class="story-list">
+            <li>
+              <span class="story-dot"></span>
+              Repairable modular hardware with replaceable batteries &amp; switches
+            </li>
+            <li>
+              <span class="story-dot"></span>
+              100% plastic-free molded pulp and recycled linen packaging
+            </li>
+            <li>
+              <span class="story-dot"></span>
+              Individually numbered small-batch production runs
+            </li>
+          </ul>
+          <a href="#catalog" class="btn btn-primary">Explore the Archive</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">Community Notes</span>
+          <h2 class="section-title">Loved in studios &amp; homes worldwide</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"The Solis One Speaker fills our entire loft with warm, effortless clarity. It looks more like a piece of architectural sculpture than electronics."</p>
+            <div class="testimonial-author">
+              <strong>Elena Rostova</strong>
+              <span>Interior Architect · Copenhagen</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Typing on the Tactile 65 Keyboard is pure joy. The acoustic dampening and walnut wrist profile transformed my daily writing workflow."</p>
+            <div class="testimonial-author">
+              <strong>Marcus Vance</strong>
+              <span>Product Designer · San Francisco</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Fast delivery, plastic-free unboxing, and the Terra Cordless Lamp has become the centerpiece of our dining table every evening."</p>
+            <div class="testimonial-author">
+              <strong>Hannah Chen</strong>
+              <span>Creative Director · Tokyo</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="newsletter-copy">
+            <span class="eyebrow">Studio Dispatch</span>
+            <h2>Receive early access to small-batch drops.</h2>
+            <p>Join 18,000+ subscribers for studio notes, new product releases, and an instant 10% welcome code.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="newsletter-input-group">
+              <input type="email" id="newsletter-email" placeholder="you@domain.com" aria-label="Email address for newsletter" required />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+            <p class="form-feedback" id="newsletter-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">ATELIER</span>
+        </a>
+        <p>Curated industrial design objects for modern work and calm living spaces.</p>
+        <div class="social-links">
+          <a href="#top" aria-label="Instagram">Instagram</a>
+          <a href="#top" aria-label="Pinterest">Pinterest</a>
+          <a href="#top" aria-label="Journal">Journal</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#catalog" data-footer-cat="Audio">Audio</a>
+        <a href="#catalog" data-footer-cat="Lighting">Lighting</a>
+        <a href="#catalog" data-footer-cat="Workspace">Workspace</a>
+        <a href="#catalog" data-footer-cat="Home & Living">Home &amp; Living</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#story">Material Philosophy</a>
+        <a href="#collections">Collections</a>
+        <a href="#catalog">Warranty &amp; Care</a>
+        <a href="#newsletter-form">Studio Dispatch</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <a href="#catalog" id="footer-account-link">My Account</a>
+        <a href="#catalog" id="footer-cart-link">Shopping Bag</a>
+        <span>Shipping &amp; Returns</span>
+        <span>support@atelier.design</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 ATELIER Studio Goods. Crafted with HTML, CSS &amp; JavaScript.</p>
+      <div class="payment-badges">
+        <span>VISA</span>
+        <span>MASTERCARD</span>
+        <span>AMEX</span>
+        <span>APPLE PAY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Your Bag</h2>
+        <span class="drawer-subtitle" id="cart-drawer-subtitle">0 items</span>
+      </div>
+      <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close shopping cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-progress-wrap" id="shipping-progress-wrap">
+      <p class="shipping-progress-text" id="shipping-progress-text">Add $150.00 more for complimentary express shipping</p>
+      <div class="shipping-progress-bar">
+        <div class="shipping-progress-fill" id="shipping-progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-items-body" id="cart-items-body"></div>
+
+    <div class="cart-drawer-footer" id="cart-drawer-footer" hidden>
+      <!-- Promo Code -->
+      <form class="promo-form" id="promo-form">
+        <input type="text" id="promo-input" placeholder="Promo code (try WELCOME10)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+      </form>
+      <p class="promo-status" id="promo-status" aria-live="polite"></p>
+
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="total-row discount-row" id="cart-discount-row" hidden>
+          <span>Discount (<span id="cart-promo-label"></span>)</span>
+          <span id="cart-discount-amount">-$0.00</span>
+        </div>
+        <div class="total-row">
+          <span>Express Shipping</span>
+          <span id="cart-shipping">$12.00</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Estimated Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full btn-lg" id="proceed-checkout-btn">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-backdrop" id="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-card quickview-card">
+      <button type="button" class="modal-close-btn" id="close-quickview" aria-label="Close quick view">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="quickview-grid" id="quickview-content"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Login & Signup) -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-card auth-card">
+      <button type="button" class="modal-close-btn" id="close-auth-modal" aria-label="Close authentication modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="auth-header">
+        <span class="brand-mark small" aria-hidden="true"></span>
+        <h2 id="auth-modal-title">Welcome to ATELIER</h2>
+        <p>Sign in to sync your bag, wishlist, and order history.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Log In</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" autocomplete="email" placeholder="alex@atelier.design" required />
+          <span class="field-error" id="login-email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="login-password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pw-btn" data-toggle-pw="login-password" aria-label="Show password">Show</button>
+          </div>
+          <span class="field-error" id="login-password-error"></span>
+        </div>
+
+        <div class="form-row-between">
+          <label class="checkbox-label">
+            <input type="checkbox" id="login-remember" checked />
+            <span>Keep me signed in</span>
+          </label>
+          <button type="button" class="btn-text small" id="fill-demo-user">Use demo account</button>
+        </div>
+
+        <p class="form-alert error" id="login-form-alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Log In</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form class="auth-form" id="signup-form" novalidate hidden>
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" autocomplete="name" placeholder="Jordan Taylor" required />
+          <span class="field-error" id="signup-name-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" autocomplete="email" placeholder="jordan@domain.com" required />
+          <span class="field-error" id="signup-email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="signup-password" autocomplete="new-password" placeholder="Minimum 8 characters" required />
+            <button type="button" class="toggle-pw-btn" data-toggle-pw="signup-password" aria-label="Show password">Show</button>
+          </div>
+          <div class="pw-strength" id="pw-strength">
+            <div class="pw-strength-bar"><span id="pw-strength-fill"></span></div>
+            <span class="pw-strength-text" id="pw-strength-text">Password strength</span>
+          </div>
+          <span class="field-error" id="signup-password-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-confirm">Confirm Password</label>
+          <input type="password" id="signup-confirm" autocomplete="new-password" placeholder="Re-enter password" required />
+          <span class="field-error" id="signup-confirm-error"></span>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="signup-terms" required />
+          <span>I agree to the ATELIER Terms &amp; Privacy Policy</span>
+        </label>
+        <span class="field-error" id="signup-terms-error"></span>
+
+        <p class="form-alert error" id="signup-form-alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-card checkout-card">
+      <button type="button" class="modal-close-btn" id="close-checkout-modal" aria-label="Close checkout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="checkout-form-view">
+        <div class="checkout-header">
+          <span class="eyebrow">Simulated Demo Checkout</span>
+          <h2 id="checkout-title">Complete Your Order</h2>
+        </div>
+
+        <form class="checkout-grid" id="checkout-form" novalidate>
+          <div class="checkout-fields">
+            <h3>Shipping Information</h3>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="chk-name">Full Name</label>
+                <input type="text" id="chk-name" required placeholder="Alex Morgan" />
+              </div>
+              <div class="form-group">
+                <label for="chk-email">Email</label>
+                <input type="email" id="chk-email" required placeholder="alex@atelier.design" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="chk-address">Street Address</label>
+              <input type="text" id="chk-address" required placeholder="742 Evergreen Terrace, Apt 4B" />
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="chk-city">City</label>
+                <input type="text" id="chk-city" required placeholder="Portland" />
+              </div>
+              <div class="form-group">
+                <label for="chk-zip">Postal Code</label>
+                <input type="text" id="chk-zip" required placeholder="97205" />
+              </div>
+              <div class="form-group">
+                <label for="chk-country">Country</label>
+                <input type="text" id="chk-country" required value="United States" />
+              </div>
+            </div>
+
+            <h3>Payment Method (Demo)</h3>
+            <div class="form-group">
+              <label for="chk-card">Card Number</label>
+              <input type="text" id="chk-card" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="chk-exp">Expiration (MM/YY)</label>
+                <input type="text" id="chk-exp" maxlength="5" placeholder="08/29" required />
+              </div>
+              <div class="form-group">
+                <label for="chk-cvc">Security Code</label>
+                <input type="text" id="chk-cvc" inputmode="numeric" maxlength="4" placeholder="123" required />
+              </div>
+            </div>
+            <p class="form-alert error" id="checkout-error" hidden></p>
+          </div>
+
+          <div class="checkout-summary">
+            <h3>Order Summary</h3>
+            <div class="checkout-items-list" id="checkout-items-list"></div>
+            <div class="checkout-totals" id="checkout-totals"></div>
+            <button type="submit" class="btn btn-primary btn-full btn-lg">Place Order</button>
+            <p class="demo-note">No real payment is charged. This is a front-end demonstration.</p>
+          </div>
+        </form>
+      </div>
+
+      <div id="checkout-success-view" class="checkout-success" hidden>
+        <div class="success-badge">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <span class="eyebrow">Order Confirmed</span>
+        <h2>Thank you for your order</h2>
+        <p id="confirmed-order-meta">Order #ATL-000000 has been recorded in your order history.</p>
+        <div class="confirmed-order-box" id="confirmed-order-box"></div>
+        <div class="success-actions">
+          <button type="button" class="btn btn-primary" id="continue-after-order">Continue Shopping</button>
+          <button type="button" class="btn btn-outline" id="view-orders-after-order">View Order History</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account / Wishlist / Orders Modal -->
+  <div class="modal-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" hidden>
+    <div class="modal-card account-card">
+      <button type="button" class="modal-close-btn" id="close-account-modal" aria-label="Close account dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="account-modal-title">Your Account</h2>
+
+      <div class="account-tabs" role="tablist">
+        <button type="button" class="account-tab active" data-account-panel="profile">Profile</button>
+        <button type="button" class="account-tab" data-account-panel="wishlist">Wishlist</button>
+        <button type="button" class="account-tab" data-account-panel="orders">Orders</button>
+      </div>
+
+      <div class="account-panel" id="panel-profile"></div>
+      <div class="account-panel" id="panel-wishlist" hidden></div>
+      <div class="account-panel" id="panel-orders" hidden></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

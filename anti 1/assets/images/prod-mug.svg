@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="bgMug" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#F7F5F0"/>
+      <stop offset="100%" stop-color="#ECE9E1"/>
+    </radialGradient>
+    <linearGradient id="clayLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E7E1D5"/>
+      <stop offset="45%" stop-color="#DDD5C6"/>
+      <stop offset="100%" stop-color="#C6BCAE"/>
+    </linearGradient>
+    <linearGradient id="clayRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EAE4D9"/>
+      <stop offset="50%" stop-color="#DFD7C8"/>
+      <stop offset="100%" stop-color="#C9BFB0"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9AE9C"/>
+      <stop offset="100%" stop-color="#7A6E5E"/>
+    </linearGradient>
+    <filter id="mugShadow" x="-20%" y="-10%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+      <feOffset dx="0" dy="22"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bgMug)"/>
+  <ellipse cx="305" cy="598" rx="125" ry="20" fill="rgba(22,22,21,0.12)"/>
+  <ellipse cx="505" cy="614" rx="132" ry="22" fill="rgba(22,22,21,0.14)"/>
+
+  <!-- Back Mug -->
+  <g filter="url(#mugShadow)">
+    <path d="M398 310 C434 310, 444 385, 398 395" fill="none" stroke="#CFC6B7" stroke-width="22" stroke-linecap="round"/>
+    <path d="M210 250 L398 250 L388 552 C386 575, 222 575, 220 552 Z" fill="url(#clayLeft)"/>
+    <ellipse cx="304" cy="250" rx="94" ry="20" fill="#B6AA98"/>
+    <ellipse cx="304" cy="254" rx="82" ry="15" fill="#463326"/>
+    <!-- Raw clay foot -->
+    <path d="M222 534 Q304 548 386 534 L388 554 C386 574 222 574 220 554 Z" fill="#C4B6A3"/>
+    <!-- Subtle stoneware speckles -->
+    <g fill="#6E6458" opacity="0.45">
+      <circle cx="255" cy="310" r="2.2"/><circle cx="332" cy="340" r="1.8"/>
+      <circle cx="288" cy="405" r="2.5"/><circle cx="350" cy="465" r="1.7"/>
+      <circle cx="242" cy="445" r="2"/><circle cx="315" cy="295" r="1.6"/>
+      <circle cx="272" cy="495" r="2.1"/><circle cx="348" cy="390" r="1.9"/>
+    </g>
+  </g>
+
+  <!-- Front Mug -->
+  <g filter="url(#mugShadow)">
+    <path d="M598 360 C642 360, 646 452, 596 462" fill="none" stroke="#D2C9BA" stroke-width="24" stroke-linecap="round"/>
+    <path d="M402 295 L598 295 L588 574 C586 598, 414 598, 412 574 Z" fill="url(#clayRight)"/>
+    <ellipse cx="500" cy="295" rx="98" ry="22" fill="url(#rimGrad)"/>
+    <ellipse cx="500" cy="299" rx="86" ry="16" fill="#3D2B1F"/>
+    <!-- Raw clay foot -->
+    <path d="M414 556 Q500 572 586 556 L588 576 C586 598 414 598 412 576 Z" fill="#C2B4A1"/>
+    <!-- Stoneware speckles -->
+    <g fill="#6E6458" opacity="0.5">
+      <circle cx="445" cy="355" r="2.4"/><circle cx="535" cy="378" r="2"/>
+      <circle cx="485" cy="442" r="2.2"/><circle cx="556" cy="490" r="1.8"/>
+      <circle cx="436" cy="488" r="2.1"/><circle cx="518" cy="340" r="1.9"/>
+      <circle cx="472" cy="526" r="2.3"/><circle cx="545" cy="430" r="1.7"/>
+    </g>
+  </g>
+</svg>
